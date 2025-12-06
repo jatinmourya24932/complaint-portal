@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd" id="WebApp_ID" version="4.0">
+  <display-name>complaint portal</display-name>
+  <welcome-file-list>
+    <welcome-file>index.html</welcome-file>
+    <welcome-file>home</welcome-file>
+    <welcome-file>index.htm</welcome-file>
+    <welcome-file>index.xhtml</welcome-file>
+    <welcome-file>default.html</welcome-file>
+    <welcome-file>default.jsp</welcome-file>
+    <welcome-file>default.htm</welcome-file>
+    <welcome-file>default.xhtml</welcome-file>
+  </welcome-file-list>
+  <!-- Used to treat JSP as Servlets for clean URLs -->
+<servlet>
+    <servlet-name>JspServlet</servlet-name>
+    <jsp-file>/Login.html</jsp-file>
+</servlet>
+<servlet-mapping>
+    <servlet-name>JspServlet</servlet-name>
+    <url-pattern>/login</url-pattern>
+</servlet-mapping>
+
+<servlet>
+    <servlet-name>ComplaintView</servlet-name>
+    <jsp-file>/complaint.jsp</jsp-file>
+</servlet>
+<servlet-mapping>
+    <servlet-name>ComplaintView</servlet-name>
+    <url-pattern>/complaint</url-pattern>
+</servlet-mapping>
+
+<servlet>
+    <servlet-name>TrackView</servlet-name>
+    <jsp-file>/Tracking.jsp</jsp-file>
+</servlet>
+<servlet-mapping>
+    <servlet-name>TrackView</servlet-name>
+    <url-pattern>/track</url-pattern>
+</servlet-mapping>
+
+<servlet>
+    <servlet-name>HODView</servlet-name>
+    <jsp-file>/HODDashboard.jsp</jsp-file>
+</servlet>
+<servlet-mapping>
+    <servlet-name>HODView</servlet-name>
+    <url-pattern>/hod/dashboard</url-pattern>
+</servlet-mapping>
+
+<servlet>
+    <servlet-name>AdminView</servlet-name>
+    <jsp-file>/AdminDashboard.jsp</jsp-file>
+</servlet>
+<servlet-mapping>
+    <servlet-name>AdminView</servlet-name>
+    <url-pattern>/admin/dashboard</url-pattern>
+</servlet-mapping>
+ <servlet>
+    <servlet-name>AboutView</servlet-name>
+    <jsp-file>/About.jsp</jsp-file>
+</servlet>
+<servlet-mapping>
+    <servlet-name>AboutView</servlet-name>
+    <url-pattern>/about</url-pattern>
+</servlet-mapping>
+<servlet>
+    <servlet-name>HelpView</servlet-name>
+    <jsp-file>/Help.jsp</jsp-file>
+</servlet>
+<servlet-mapping>
+    <servlet-name>HelpView</servlet-name>
+    <url-pattern>/help</url-pattern>
+</servlet-mapping> 
+<servlet>
+    <servlet-name>HomeView</servlet-name>
+    <jsp-file>/index.jsp</jsp-file>
+</servlet>
+<servlet-mapping>
+    <servlet-name>HomeView</servlet-name>
+    <url-pattern>/home</url-pattern>
+</servlet-mapping> 
+
+  
+
+</web-app>

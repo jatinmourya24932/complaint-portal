@@ -1,0 +1,33 @@
+ /* Light modern styling + simple animation (keeps it professional) */
+    :root{
+      --bg:#f6f8fb; --card:#ffffff; --muted:#6b7280; --accent:#7b3fe4;
+      --accent-2:#00bcd4; --success:#16a34a; --danger:#ef4444;
+    }
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Arial;margin:0;background:var(--bg);color:#111}
+    .layout{display:flex;min-height:100vh}
+    /* sidebar */
+    .sidebar{width:240px;background:linear-gradient(180deg, #ffffff, #fbfbff);border-right:1px solid #e6e9ef;padding:20px;box-shadow:0 6px 20px rgba(11,12,20,.03)}
+    .logo{font-weight:800;color:var(--accent);display:flex;align-items:center;gap:10px}
+    .nav{margin-top:28px}
+    .nav a{display:block;padding:10px 12px;border-radius:8px;color:#222;text-decoration:none;margin-bottom:6px}
+    .nav a.active{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff}
+    /* main */
+    .main{flex:1;padding:28px}
+    .header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+    .metrics{display:flex;gap:18px;flex-wrap:wrap}
+    .metric{background:var(--card);padding:16px;border-radius:10px;min-width:180px;box-shadow:0 6px 20px rgba(11,12,20,.03)}
+    .metric h3{margin:0;font-size:14px;color:var(--muted)}
+    .metric p{margin:6px 0 0;font-size:22px;font-weight:700}
+    /* filters + table */
+    .controls{display:flex;gap:12px;align-items:center;margin:18px 0}
+    .controls input, .controls select{padding:8px 10px;border-radius:8px;border:1px solid #dbe2f0}
+    table{width:100%;border-collapse:collapse;background:var(--card);border-radius:8px;overflow:hidden}
+    th, td{padding:12px;border-bottom:1px solid #eef2f7;text-align:left;font-size:14px}
+    th{background:#fbfdff;color:var(--muted);font-weight:700}
+    .badge{padding:6px 10px;border-radius:999px;font-weight:700;color:#fff;font-size:13px}
+    .pending{background:#f59e0b}
+    .progress{background:#3b82f6}
+    .resolved{background:var(--success)}
+    .rejected{background:var(--danger)}
+    .search-wrap{margin-left:auto;display:flex;gap:8px}
+    @media(max-width:900px){ .sidebar{display:none} .controls{flex-direction:column;align-items:stretch} .metrics{justify-content:center} }

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Light Navbar</title>
+  <style>
+ 
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f9f9f9; /* light background */
+      padding-top: 70px; /* navbar ke liye space */
+    }
+
+    .navbar {
+    	  height:70px;
+      background: transparent;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 25px;
+      position: fixed;   /* fixed instead of sticky */
+      top: 0;
+      left: 0;
+      width: 100%;       /* full width */
+      z-index: 1000;     /* always on top */
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      backdrop-filter: blur(8px);
+    }
+
+    /* Center nav links */
+    .navlist {
+      list-style-type: none;
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      flex: 1;
+    }
+
+    .navlist li {
+      margin: 0 15px;
+    }
+
+    .navlist a {
+      color: white;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 18px;
+      transition: 0.3s;
+    }
+
+    .navlist a:hover {
+      color: #007bff;
+      transform: translateY(-2px);
+    }
+
+    /* Login button on right */
+    .login-btn {
+      background: #007bff;
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 25px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .login-btn:hover {
+      background: #0056b3;
+    
+    }
+
+    /* Hamburger menu */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      height: 3px;
+      width: 25px;
+      background: #333;
+      margin: 4px 0;
+      border-radius: 5px;
+    }
+
+    @media (max-width: 768px) {
+      .navlist {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: #fff;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        padding: 15px 0;
+      }
+
+      .navlist.active {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      /* Login button inside menu on mobile */
+      .login-btn {
+        margin: 10px auto;
+      }
+    }
+    /* Home page theme */
+.home-page .navbar { background: #0D6EFD; }         /* Blue background */
+.home-page .navlist a { color: #ffffff; }           /* White links */
+.home-page .menu-toggle span { background: #ffffff; }
+.home-page .login-btn { background: #ffffff; color: #0D6EFD; }  /* Inverted button */
+.home-page .login-btn:hover { background: #333333;}
+.home-page .navlist a:hover { color: #224525;
+ } 
+
+/* Complaint page theme */
+.complaint-page .navbar { background: #f4f4f4; }    /* Light grey */
+.complaint-page .navbar { display:flex;}    /* Light grey */
+.complaint-page .navlist a { color: navy; }      /* Dark text */
+.complaint-page .menu-toggle span { background: #111111; }
+.complaint-page .login-btn { background: #111111; color: #ffffff; }
+.complaint-page .login-btn:hover { background: #333333; }
+
+/* tracking page theme */
+.Tracking-page .navlist a{color: black;}
+.Tracking-page .navlist a:hover{color: blue;}
+.pages .navlist a{color:black;}
+.pages .navlist a:hover{
+		color:blue;
+	  background: var(--primary-dark);
+      transform: translateY(-1px);
+      text-decoration: underline;
+      }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <!-- Hamburger icon for mobile -->
+    <div class="menu-toggle" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <!-- Center nav links -->
+    <ul class="navlist" id="navlist">
+      <li><a href="<%=request.getContextPath()%>/home">Home</a></li>
+      <li><a href="<%=request.getContextPath()%>/complaint">Complaint</a></li>
+      <li><a href="<%=request.getContextPath()%>/track">Track Complaint</a></li>
+      <li><a href="<%=request.getContextPath()%>/about">About</a></li>
+      <li><a href="<%=request.getContextPath()%>/help">Help</a></li>
+    </ul>
+
+    <!-- Right login button -->
+    <a href="Login.html" class="login-btn">Login</a>
+  </nav>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('navlist').classList.toggle('active');
+    }
+  </script>
+</body>
+</html>
+    
